@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hostify – Code Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      color: #333;
+    }
+
+    .input-area, .output-area {
+      margin: 20px 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 1em;
+      border: 1px solid #ddd;
+      resize: vertical;
+      background: #f9f9f9;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      font-size: 1em;
+      background: #0066ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #0051cc;
+    }
+
+    .code-output {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      min-height: 150px;
+      position: relative;
+    }
+
+    .download-btn {
+      margin-top: 10px;
+      background: #28a745;
+    }
+
+    .download-btn:hover {
+      background: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hostify: AI Code Generator & Host</h1>
+
+    <div class="input-area">
+      <label for="prompt"><strong>Enter Prompt or Instructions:</strong></label>
+      <textarea id="prompt" placeholder="e.g. Build a simple calculator using Python..."></textarea>
+      <button class="btn" onclick="generateCode()">Generate Code</button>
+    </div>
+
+    <div class="output-area">
+      <label><strong>Generated Code:</strong></label>
+      <div class="code-output" id="codeOutput"></div>
+      <button class="btn download-btn" onclick="downloadCode()">Download Code</button>
+    </div>
+  </div>
+
+  <script>
+    let currentCode = '';
+
+    function generateCode() {
+      const prompt = document.getElementById('prompt').value;
+      const output = document.getElementById('codeOutput');
+      output.textContent = '';
+      currentCode = simulateCodeGeneration(prompt);
+      typeEffect(currentCode, output);
+    }
+
+    function simulateCodeGeneration(prompt) {
+      if (prompt.toLowerCase().includes('calculator')) {
+        return `# Simple Python Calculator\n\ndef add(a, b):\n    return a + b\n\ndef subtract(a, b):\n    return a - b\n\ndef multiply(a, b):\n    return a * b\n\ndef divide(a, b):\n    return a / b\n\nprint("Select operation: +, -, *, /")\nchoice = input("Enter choice: ")\na = float(input("Enter first number: "))\nb = float(input("Enter second number: "))\n\nif choice == '+':\n    print(add(a, b))\nelif choice == '-':\n    print(subtract(a, b))\n...`;
+      } else {
+        return `# Python Hello World\nprint("Hello from Hostify!")`;
+      }
+    }
+
+    function typeEffect(text, element, delay = 10) {
+      let index = 0;
+      function type() {
+        if (index < text.length) {
+          element.textContent += text.charAt(index);
+          index++;
+          setTimeout(type, delay);
+        }
+      }
+      type();
+    }
+
+    function downloadCode() {
+      const blob = new Blob([currentCode], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = "generated_code.py";
+      a.click();
+    }
+  </script>
+</body>
+</html>
